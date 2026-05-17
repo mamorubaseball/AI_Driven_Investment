@@ -1,0 +1,29 @@
+# 2026年 年末目標と資産配分ルール
+targets:
+  year: 2026
+  assets:
+    - name: "投資信託"
+      target_amount: 5000000
+    - name: "コモディティ"
+      target_amount: 2000000
+    - name: "米国株"
+      target_amount: 4000000
+    - name: "日本株"
+      target_amount: 3000000
+    - name: "現金"
+      target_amount: 1000000
+
+# 投資ルール
+rules:
+  - id: "RULE_001"
+    description: "投資信託よりもETFを優先して保有・買い増しを行う"
+    condition: "asset_type == 'ETF'"
+    priority: "high"
+  - id: "RULE_002"
+    description: "前日比±4%以上変動した銘柄は原因調査を必須とする"
+    condition: "abs(daily_change) >= 0.04"
+    priority: "high"
+  - id: "RULE_003"
+    description: "コモディティ（金・銀等）はインフレヘッジとして目標額まで継続して積立・押し目買いを行う"
+    condition: "asset_class == 'commodity'"
+    priority: "medium"

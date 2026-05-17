@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "AI Watchlist Adder",
+  "version": "1.0",
+  "description": "カブタンからワンクリックでAI投資ダッシュボードのウォッチリストに銘柄を追加します。",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://kabutan.jp/stock/*",
+        "*://us.kabutan.jp/stocks/*"
+      ],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}

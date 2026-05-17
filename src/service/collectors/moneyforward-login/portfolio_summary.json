@@ -1,0 +1,281 @@
+{
+  "totals": {
+    "stock_spot_domestic": 2580802,
+    "stock_spot_domestic_pl": 288846,
+    "stock_spot_us": 3901916,
+    "stock_spot_us_pl": 921094,
+    "stock_margin": 342318,
+    "investment_trust": 3696068,
+    "investment_trust_pl": 1487627,
+    "cash": 393148,
+    "crypto": 100000
+  },
+  "holdings": {
+    "stock_spot_domestic": [
+      {
+        "name": "SPDRゴールド・シェア",
+        "valuation": 266440,
+        "pl": 12065
+      },
+      {
+        "name": "純金上場信託",
+        "valuation": 173560,
+        "pl": -11923
+      },
+      {
+        "name": "純プラチナ上場信託",
+        "valuation": 18482,
+        "pl": -4338
+      },
+      {
+        "name": "純銀上場信託",
+        "valuation": 740000,
+        "pl": -32863
+      },
+      {
+        "name": "日経平均ブル2倍",
+        "valuation": 201780,
+        "pl": 35280
+      },
+      {
+        "name": "東急不動産HD",
+        "valuation": 91980,
+        "pl": 9001
+      },
+      {
+        "name": "楽天グループ",
+        "valuation": 77830,
+        "pl": -250
+      },
+      {
+        "name": "IFFANG+ゴールド",
+        "valuation": 50575,
+        "pl": 2320
+      },
+      {
+        "name": "富士通",
+        "valuation": 64340,
+        "pl": -5860
+      },
+      {
+        "name": "ソニーグループ",
+        "valuation": 89400,
+        "pl": 3550
+      },
+      {
+        "name": "IHI",
+        "valuation": 40275,
+        "pl": -6945
+      },
+      {
+        "name": "三菱商事",
+        "valuation": 584900,
+        "pl": 281277
+      },
+      {
+        "name": "ジャパン・ホテル・リート",
+        "valuation": 76400,
+        "pl": -3300
+      },
+      {
+        "name": "ソフトバンク",
+        "valuation": 6750,
+        "pl": 822
+      },
+      {
+        "name": "北海道電力",
+        "valuation": 98090,
+        "pl": 10010
+      }
+    ],
+    "stock_spot_us": [
+      {
+        "name": "テスラ",
+        "valuation": 1608936,
+        "pl": 513625
+      },
+      {
+        "name": "エヌビディア",
+        "valuation": 536610,
+        "pl": 469549
+      },
+      {
+        "name": "スーパー・マイクロ・コンピューター",
+        "valuation": 49282,
+        "pl": -3438
+      },
+      {
+        "name": "パランティア・テクノロジーズ",
+        "valuation": 361651,
+        "pl": 99763
+      },
+      {
+        "name": "ASTスペースモバイル",
+        "valuation": 79705,
+        "pl": 7588
+      },
+      {
+        "name": "ソーファイ・テクノロジーズ",
+        "valuation": 235447,
+        "pl": -50408
+      },
+      {
+        "name": "オン・ホールディング",
+        "valuation": 29578,
+        "pl": -10426
+      },
+      {
+        "name": "マーベル・テクノロジー・グループ",
+        "valuation": 56169,
+        "pl": 17038
+      },
+      {
+        "name": "ファイザー",
+        "valuation": 470532,
+        "pl": -10011
+      },
+      {
+        "name": "サウンドハウンド・エーアイ",
+        "valuation": 106820,
+        "pl": -58095
+      },
+      {
+        "name": "アルファベット クラスA",
+        "valuation": 62996,
+        "pl": 15947
+      },
+      {
+        "name": "コアウィーブ",
+        "valuation": 102216,
+        "pl": -18079
+      },
+      {
+        "name": "Direxion デ イ リ ー PLTR ブル2倍 ETF",
+        "valuation": 84545,
+        "pl": -24130
+      },
+      {
+        "name": "コーマイニング",
+        "valuation": 117429,
+        "pl": -27829
+      }
+    ],
+    "stock_margin": [
+      {
+        "name": "信用保証金",
+        "valuation": 342308,
+        "pl": 0
+      },
+      {
+        "name": "米国株式信用保証金(USD)",
+        "valuation": 10,
+        "pl": 0
+      }
+    ],
+    "investment_trust": [
+      {
+        "name": "楽天・全米株式インデックス・ファンド(楽天・VTI)",
+        "valuation": 953168,
+        "pl": 460727
+      },
+      {
+        "name": "eMAXIS Slim 米国株式(S&P500)",
+        "valuation": 1162389,
+        "pl": 464164
+      },
+      {
+        "name": "eMAXIS Slim 全世界株式(オール・カントリー)(オルカン)",
+        "valuation": 1139042,
+        "pl": 506266
+      },
+      {
+        "name": "iFreeNEXT FANG+インデックス",
+        "valuation": 354454,
+        "pl": 44454
+      },
+      {
+        "name": "iFreeNEXT NASDAQ100インデックス",
+        "valuation": 87015,
+        "pl": 12016
+      }
+    ],
+    "margin_stocks_detail": [
+      {
+        "name": "純銀上場信託",
+        "valuation": 740000,
+        "pl": -154193,
+        "pl_str": "-154,193円"
+      },
+      {
+        "name": "東急建設",
+        "valuation": 125500,
+        "pl": -6267,
+        "pl_str": "-6,267円"
+      },
+      {
+        "name": "四電工",
+        "valuation": 402800,
+        "pl": 56189,
+        "pl_str": "+56,189円"
+      },
+      {
+        "name": "フィットイージー",
+        "valuation": 239700,
+        "pl": -47117,
+        "pl_str": "-47,117円"
+      },
+      {
+        "name": "インフロニアHD",
+        "valuation": 248700,
+        "pl": 15261,
+        "pl_str": "15,261円"
+      },
+      {
+        "name": "SBIホールディングス",
+        "valuation": 309900,
+        "pl": -29285,
+        "pl_str": "-29,285円"
+      },
+      {
+        "name": "ジャパン・ホテル・リート",
+        "valuation": 76400,
+        "pl": -1793,
+        "pl_str": "-1,793円"
+      },
+      {
+        "name": "北海道電力",
+        "valuation": 98100,
+        "pl": -6990,
+        "pl_str": "-6,990円"
+      }
+    ],
+    "cash": [
+      {
+        "name": "普通預金",
+        "valuation": 297920
+      },
+      {
+        "name": "残高別普通預金残高",
+        "valuation": 11236
+      },
+      {
+        "name": "円預金(普通預金)",
+        "valuation": 38498
+      },
+      {
+        "name": "米ドル",
+        "valuation": 974
+      },
+      {
+        "name": "預り金",
+        "valuation": 44520
+      }
+    ],
+    "crypto": [
+      {
+        "name": "ビットコイン (固定)",
+        "valuation": 100000
+      }
+    ]
+  }
+}

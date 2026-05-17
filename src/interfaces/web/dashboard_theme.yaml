@@ -1,0 +1,22 @@
+# ダッシュボード デザインテーマ設定 (3D感・モダンUI)
+theme:
+  name: "Futuristic 3D Glassmorphism"
+  colors:
+    background: "#0f172a"          # 深いネイビーブルー（ベース）
+    surface: "rgba(30, 41, 59, 0.7)" # 半透明のグラスエフェクト用
+    primary: "#3b82f6"             # ブルー（アクセント）
+    success: "#10b981"             # エメラルド（プラス）
+    danger: "#ef4444"              # レッド（マイナス）
+    warning: "#f59e0b"             # アンバー（警告・注目）
+    text_main: "#f8fafc"           # 白（メインテキスト）
+    text_muted: "#94a3b8"          # グレー（サブテキスト）
+  
+  effects:
+    glassmorphism: true            # グラスモーフィズム（すりガラス効果）を有効化
+    box_shadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)" # 3D感を出すための深い影
+    border: "1px solid rgba(255, 255, 255, 0.1)"
+    border_radius: "16px"
+    
+  typography:
+    font_family: "'Inter', 'Roboto', sans-serif"
+    heading_weight: "700"

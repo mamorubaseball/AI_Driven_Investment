@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暴落時に買いたいレバレッジETF銘柄リスト</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --accent-gradient-hover: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --danger: #ef4444;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+        .section:nth-child(7) { animation-delay: 0.6s; }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .ticker {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .ticker:hover {
+            background: var(--accent-gradient-hover);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .multiplier {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            color: #c084fc;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .alert-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--danger);
+            padding: 24px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 20px;
+        }
+
+        .alert-box h2 {
+            color: #fca5a5;
+            border-bottom: none;
+            margin-bottom: 16px;
+            padding-bottom: 0;
+        }
+
+        .alert-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .alert-box li {
+            margin-bottom: 12px;
+        }
+
+        .alert-box li strong {
+            color: #fca5a5;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            th, td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>暴落時に買いたいレバレッジETF（3倍・2倍）銘柄リスト</h1>
+            <p class="subtitle">原資産となる株価指数やセクターの「1日の値動きの2倍〜3倍」の投資成果を目指すレバレッジ型の上場投資信託（ETF）・上場投資証券（ETN）のリストです。<br>
+            <small style="opacity: 0.8; margin-top: 8px; display: inline-block;">※各ティッカーシンボルをクリックすると、moomoo証券の個別銘柄ページに飛んでチャートや詳細を確認できます（新しいタブで開きます）。</small></p>
+        </header>
+
+        <div class="section">
+            <h2>1. 主要株価指数（ブロード・マーケット）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">市場全体の動きに対してレバレッジをかける、最もポピュラーで流動性の高いETF群です。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー</th>
+                            <th>倍率</th>
+                            <th>銘柄名（英語）</th>
+                            <th>連動対象・特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/SPXL-US" target="_blank" class="ticker">SPXL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily S&P 500 Bull 3X Shares</td><td>S&P 500（米大型株500社）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UPRO-US" target="_blank" class="ticker">UPRO</a></td><td><span class="multiplier">3倍</span></td><td>ProShares UltraPro S&P500</td><td>S&P 500（SPXLの競合銘柄）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/SSO-US" target="_blank" class="ticker">SSO</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra S&P500</td><td>S&P 500</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/TQQQ-US" target="_blank" class="ticker">TQQQ</a></td><td><span class="multiplier">3倍</span></td><td>ProShares UltraPro QQQ</td><td>NASDAQ 100（米ハイテク中心）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/QLD-US" target="_blank" class="ticker">QLD</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra QQQ</td><td>NASDAQ 100</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UDOW-US" target="_blank" class="ticker">UDOW</a></td><td><span class="multiplier">3倍</span></td><td>ProShares UltraPro Dow30</td><td>ダウ工業株30種平均</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/DDM-US" target="_blank" class="ticker">DDM</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Dow30</td><td>ダウ工業株30種平均</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/TNA-US" target="_blank" class="ticker">TNA</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Small Cap Bull 3X Shares</td><td>ラッセル 2000（米小型株）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/URTY-US" target="_blank" class="ticker">URTY</a></td><td><span class="multiplier">3倍</span></td><td>ProShares UltraPro Russell2000</td><td>ラッセル 2000（TNAの競合）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UWM-US" target="_blank" class="ticker">UWM</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Russell2000</td><td>ラッセル 2000</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/MIDU-US" target="_blank" class="ticker">MIDU</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Mid Cap Bull 3X Shares</td><td>S&P ミッドキャップ 400（米中型株）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/MVV-US" target="_blank" class="ticker">MVV</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra MidCap400</td><td>S&P ミッドキャップ 400</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. セクター別（テーマ株）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">特定の産業セクターに特化したETFです。指数のボラティリティが高いため、レバレッジがかかると非常に激しい値動きになります。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー</th>
+                            <th>倍率</th>
+                            <th>銘柄名（英語）</th>
+                            <th>連動対象・セクター</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/TECL-US" target="_blank" class="ticker">TECL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Technology Bull 3X Shares</td><td>テクノロジー（情報技術）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/ROM-US" target="_blank" class="ticker">ROM</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Technology</td><td>テクノロジー</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/SOXL-US" target="_blank" class="ticker">SOXL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Semiconductor Bull 3X Shares</td><td>半導体（ICE半導体指数）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/USD-US" target="_blank" class="ticker">USD</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Semiconductors</td><td>半導体</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/FAS-US" target="_blank" class="ticker">FAS</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Financial Bull 3X Shares</td><td>金融（米大型金融株）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UYG-US" target="_blank" class="ticker">UYG</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Financials</td><td>金融</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/LABU-US" target="_blank" class="ticker">LABU</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily S&P Biotech Bull 3X Shares</td><td>バイオテクノロジー</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/BIB-US" target="_blank" class="ticker">BIB</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Nasdaq Biotechnology</td><td>バイオテクノロジー</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/CURE-US" target="_blank" class="ticker">CURE</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Healthcare Bull 3X Shares</td><td>ヘルスケア</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/RXL-US" target="_blank" class="ticker">RXL</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Health Care</td><td>ヘルスケア</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/WEBL-US" target="_blank" class="ticker">WEBL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Dow Jones Internet Bull 3X</td><td>インターネット</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/RETL-US" target="_blank" class="ticker">RETL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Retail Bull 3X Shares</td><td>小売</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/NAIL-US" target="_blank" class="ticker">NAIL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Homebuilders & Supplies Bull 3X</td><td>住宅建設・建築資材</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/DRN-US" target="_blank" class="ticker">DRN</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Real Estate Bull 3X Shares</td><td>不動産・リート</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/URE-US" target="_blank" class="ticker">URE</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Real Estate</td><td>不動産・リート</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UTSL-US" target="_blank" class="ticker">UTSL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Utilities Bull 3X Shares</td><td>公益事業</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UPW-US" target="_blank" class="ticker">UPW</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Utilities</td><td>公益事業</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/TPOR-US" target="_blank" class="ticker">TPOR</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily Transportation Bull 3X Shares</td><td>輸送</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UXI-US" target="_blank" class="ticker">UXI</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Industrials</td><td>資本財・工業</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/ERX-US" target="_blank" class="ticker">ERX</a></td><td><span class="multiplier">2倍</span></td><td>Direxion Daily Energy Bull 2X Shares</td><td>エネルギー</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. 国・地域別（米国以外）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">為替リスクや地政学リスクも重なるため、米国株以上に注意が必要な銘柄群です。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー</th>
+                            <th>倍率</th>
+                            <th>銘柄名（英語）</th>
+                            <th>連動対象・国/地域</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/YINN-US" target="_blank" class="ticker">YINN</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily FTSE China Bull 3X Shares</td><td>中国（中国大型株）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/CWEB-US" target="_blank" class="ticker">CWEB</a></td><td><span class="multiplier">2倍</span></td><td>Direxion Daily CSI China Internet Index 2X</td><td>中国インターネット</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/EDC-US" target="_blank" class="ticker">EDC</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily MSCI Emerging Markets Bull 3X</td><td>新興国（エマージング全体）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/EET-US" target="_blank" class="ticker">EET</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra MSCI Emerging Markets</td><td>新興国</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/EURL-US" target="_blank" class="ticker">EURL</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily FTSE Europe Bull 3X Shares</td><td>ヨーロッパ</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UPV-US" target="_blank" class="ticker">UPV</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Europe</td><td>ヨーロッパ</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/KORU-US" target="_blank" class="ticker">KORU</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily MSCI South Korea Bull 3X</td><td>韓国</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/MEXX-US" target="_blank" class="ticker">MEXX</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily MSCI Mexico Bull 3X Shares</td><td>メキシコ</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/BRZU-US" target="_blank" class="ticker">BRZU</a></td><td><span class="multiplier">2倍</span></td><td>Direxion Daily MSCI Brazil Bull 2X Shares</td><td>ブラジル（※以前は3倍）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/EZJ-US" target="_blank" class="ticker">EZJ</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra MSCI Japan</td><td>日本</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. 債券・コモディティ（商品）・金鉱株</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">株式以外の資産クラスにレバレッジをかけるETFです。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー</th>
+                            <th>倍率</th>
+                            <th>銘柄名（英語）</th>
+                            <th>連動対象・特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/TMF-US" target="_blank" class="ticker">TMF</a></td><td><span class="multiplier">3倍</span></td><td>Direxion Daily 20+ Year Treasury Bull 3X</td><td>米国債（20年超ロング）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UBT-US" target="_blank" class="ticker">UBT</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra 20+ Year Treasury</td><td>米国債（20年超ロング）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UST-US" target="_blank" class="ticker">UST</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra 7-10 Year Treasury</td><td>米国債（7-10年中期）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UGL-US" target="_blank" class="ticker">UGL</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Gold</td><td>金（ゴールド）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/AGQ-US" target="_blank" class="ticker">AGQ</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Silver</td><td>銀（シルバー）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/UCO-US" target="_blank" class="ticker">UCO</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Bloomberg Crude Oil</td><td>原油</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/BOIL-US" target="_blank" class="ticker">BOIL</a></td><td><span class="multiplier">2倍</span></td><td>ProShares Ultra Bloomberg Natural Gas</td><td>天然ガス</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/NUGT-US" target="_blank" class="ticker">NUGT</a></td><td><span class="multiplier">2倍</span></td><td>Direxion Daily Gold Miners Index Bull 2X</td><td>金鉱株（※以前は3倍）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/JNUG-US" target="_blank" class="ticker">JNUG</a></td><td><span class="multiplier">2倍</span></td><td>Direxion Daily Junior Gold Miners Bull 2X</td><td>中小型金鉱株（※以前は3倍）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5. 【参考】レバレッジ ETN（MicroSectors等）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">厳密にはETF（上場投資信託）ではなくETN（上場投資証券）ですが、個人投資家の間でレバレッジ商品として非常に人気が高いため掲載します。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー</th>
+                            <th>倍率</th>
+                            <th>銘柄名（英語）</th>
+                            <th>連動対象・特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/FNGU-US" target="_blank" class="ticker">FNGU</a></td><td><span class="multiplier">3倍</span></td><td>MicroSectors FANG+ Index 3X Leveraged ETN</td><td>FANG+指数（巨大ハイテク10社）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/FNGO-US" target="_blank" class="ticker">FNGO</a></td><td><span class="multiplier">2倍</span></td><td>MicroSectors FANG+ Index 2X Leveraged ETN</td><td>FANG+指数</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/BULZ-US" target="_blank" class="ticker">BULZ</a></td><td><span class="multiplier">3倍</span></td><td>MicroSectors Solactive FANG & Innovation 3X</td><td>ハイテク・イノベーション（成長企業15社）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/NRGU-US" target="_blank" class="ticker">NRGU</a></td><td><span class="multiplier">3倍</span></td><td>MicroSectors U.S. Big Oil Index 3X Leveraged</td><td>大手石油・エネルギー</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>6. 【参考】日本国内で買えるレバレッジ銘柄（東証上場・投資信託）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">米国市場に上場しているETFではなく、日本の証券口座から「日本円」で手軽に買えるレバレッジ銘柄（米国株インデックスや金など）です。※現在、日本の規制により国内向けの投資信託・ETFは「最大2倍」までとなっており、3倍の銘柄はありません。</p>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #93c5fd; font-size: 1.1rem;">東証上場ETF（株式と同じようにリアルタイムで売買可能）</h3>
+            <div class="table-responsive" style="margin-bottom: 30px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>銘柄コード</th>
+                            <th>倍率</th>
+                            <th>銘柄名</th>
+                            <th>連動対象</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/2869-JP" target="_blank" class="ticker">2869</a></td><td><span class="multiplier">2倍</span></td><td>iFreeETF NASDAQ100レバレッジ</td><td>NASDAQ 100</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/2237-JP" target="_blank" class="ticker">2237</a></td><td><span class="multiplier">2倍</span></td><td>iFreeETF S&P500レバレッジ</td><td>S&P 500</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/2236-JP" target="_blank" class="ticker">2236</a></td><td><span class="multiplier">2倍</span></td><td>グローバルＸ S&P500・ダブル・ブル ETF</td><td>S&P 500</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/2036-JP" target="_blank" class="ticker">2036</a></td><td><span class="multiplier">2倍</span></td><td>NEXT NOTES 金先物 ダブル・ブル ETN</td><td>金（ゴールド）<br><small style="color: #94a3b8; display: block; margin-top: 4px;">※現在、日本市場（東証）に銀の2倍レバレッジ銘柄は上場していません。</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #93c5fd; font-size: 1.1rem;">投資信託（1日1回の基準価額で売買・つみたて投資枠対象外）</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">通称「レバナス」などで個人投資家に非常に人気のある商品群です。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>倍率</th>
+                            <th>銘柄名（代表例）</th>
+                            <th>連動対象・特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="multiplier">2倍</span></td><td>iFreeレバレッジ NASDAQ100</td><td>NASDAQ 100（通称：大和レバナス）</td></tr>
+                        <tr><td><span class="multiplier">2倍</span></td><td>楽天・レバレッジNASDAQ-100</td><td>NASDAQ 100（通称：楽天レバナス）</td></tr>
+                        <tr><td><span class="multiplier">2倍</span></td><td>iFreeレバレッジ S&P500</td><td>S&P 500</td></tr>
+                        <tr><td><span class="multiplier">2倍</span></td><td>iFreeレバレッジ FANG+</td><td>FANG+指数（米国巨大ハイテク10社）</td></tr>
+                        <tr><td><span class="multiplier">2倍</span></td><td>楽天・SOXレバレッジ</td><td>半導体（フィラデルフィア半導体株指数）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>7. 【参考】主要なゴールド・銀ETF（1倍・現物型など）</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">レバレッジはかかっていませんが、株式市場の暴落時のヘッジ（安全資産）として買われることの多い代表的な金・銀のETFです。※2倍のレバレッジETF（UGL、AGQ）は「4. 債券・コモディティ」に記載しています。</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ティッカー/コード</th>
+                            <th>倍率</th>
+                            <th>銘柄名</th>
+                            <th>連動対象・特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/GLD-US" target="_blank" class="ticker">GLD</a></td><td><span class="multiplier" style="background: rgba(100, 116, 139, 0.2); color: #cbd5e1;">1倍</span></td><td>SPDR Gold Trust</td><td>金現物（世界最大の金ETF）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/IAU-US" target="_blank" class="ticker">IAU</a></td><td><span class="multiplier" style="background: rgba(100, 116, 139, 0.2); color: #cbd5e1;">1倍</span></td><td>iShares Gold Trust</td><td>金現物（GLDより経費率が低い）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/SLV-US" target="_blank" class="ticker">SLV</a></td><td><span class="multiplier" style="background: rgba(100, 116, 139, 0.2); color: #cbd5e1;">1倍</span></td><td>iShares Silver Trust</td><td>銀現物（世界最大の銀ETF）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/1540-JP" target="_blank" class="ticker">1540</a></td><td><span class="multiplier" style="background: rgba(100, 116, 139, 0.2); color: #cbd5e1;">1倍</span></td><td>純金上場信託（金の果実）</td><td>金現物（国内上場・円建て）</td></tr>
+                        <tr><td><a href="https://www.moomoo.com/ja/stock/1542-JP" target="_blank" class="ticker">1542</a></td><td><span class="multiplier" style="background: rgba(100, 116, 139, 0.2); color: #cbd5e1;">1倍</span></td><td>純銀上場信託（銀の果実）</td><td>銀現物（国内上場・円建て）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <h2>⚠️ 投資上の注意点（重要）</h2>
+            <p style="margin-bottom: 16px;">レバレッジETFを取引する際は、以下の特性を必ず理解しておく必要があります。</p>
+            <ul>
+                <li>
+                    <strong>日次リターン（Daily）の2倍・3倍を目指す</strong>
+                    あくまで「1日の」値動きに対する倍率です。2日以上の期間を持ち越した場合、複利効果によって元の指数の倍率からは必ず乖離します。
+                </li>
+                <li>
+                    <strong>減価（ボラティリティ・ディケイ）リスク</strong>
+                    市場が上がったり下がったりを繰り返す「レンジ相場（ボックス相場）」では、元の指数が元の価格に戻ったとしても、レバレッジETFの価格は目減りしていくという数学的な特性（減価）を持っています。倍率が高いほど減価のスピードは早くなります。
+                </li>
+                <li>
+                    <strong>長期投資（ガチホ）には不向き</strong>
+                    目論見書上でも「デイトレード」や「数日程度の短期保有」を想定して設計されています。長期保有すると減価リスクが顕在化しやすくなります。
+                </li>
+                <li>
+                    <strong>経費率が高い</strong>
+                    通常のインデックスファンドの経費率が0.03%〜0.1%程度であるのに対し、レバレッジETFは約0.9%〜1.1%前後とランニングコストが高めです。
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

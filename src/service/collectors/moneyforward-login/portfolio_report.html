@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Analysis Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #0f172a; color: #f8fafc; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0; padding: 40px 20px; line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h2 { color: #e2e8f0; font-weight: 600; margin-bottom: 20px; }
+        h1 { text-align: center; margin-bottom: 40px; font-size: 2.2rem; }
+        .card {
+            background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 30px; margin-bottom: 30px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .stat-box { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .stat-title { font-size: 0.85rem; color: #94a3b8; margin-bottom: 5px; }
+        .stat-val { font-size: 1.4rem; font-weight: 700; }
+        .val-us { color: #3b82f6; }
+        .val-dom { color: #ef4444; }
+        .val-trust { color: #10b981; }
+        .val-commo { color: #fbbf24; }
+        .val-margin { color: #ec4899; }
+        .val-crypto { color: #8b5cf6; }
+        .val-cash { color: #38bdf8; }
+        
+        .progress-bar { display: flex; height: 30px; border-radius: 15px; overflow: hidden; margin: 30px 0; outline: 1px solid rgba(255,255,255,0.1); }
+        .bar { display: flex; justify-content: center; align-items: center; font-size: 0.75rem; font-weight: bold; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        
+        ul.risks { list-style-type: none; padding: 0; }
+        ul.risks li { padding: 15px 20px; margin-bottom: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; border-left: 4px solid; }
+        .text-red { border-color: #ef4444; }
+        .text-yellow { border-color: #fbbf24; }
+        .text-green { border-color: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Portfolio Analysis Report</h1>
+        
+        <div class="card">
+            <h2>資産アロケーション（割合・評価損益）</h2>
+            <div class="stat-grid">
+                <div class="stat-box"><div class="stat-title">米国株</div><div class="stat-val val-us">3,901,916 円<br><small>(35.4%)</small></div><div style="font-size:0.9rem; margin-top:5px; color:#10b981">+921,094 円 (+30.9%)</div></div>
+                <div class="stat-box"><div class="stat-title">日本株</div><div class="stat-val val-dom">1,331,745 円<br><small>(12.1%)</small></div><div style="font-size:0.9rem; margin-top:5px; color:#10b981">+323,585 円 (+32.1%)</div></div>
+                <div class="stat-box"><div class="stat-title">投資信託</div><div class="stat-val val-trust">3,696,068 円<br><small>(33.6%)</small></div><div style="font-size:0.9rem; margin-top:5px; color:#10b981">+1,487,627 円 (+67.4%)</div></div>
+                <div class="stat-box"><div class="stat-title">コモディティ</div><div class="stat-val val-commo">1,249,057 円<br><small>(11.3%)</small></div><div style="font-size:0.9rem; margin-top:5px; color:#ef4444">-34,739 円 (-2.7%)</div></div>
+                <div class="stat-box"><div class="stat-title">信用取引</div><div class="stat-val val-margin">342,318 円<br><small>(3.1%)</small></div></div>
+                <div class="stat-box"><div class="stat-title">暗号資産</div><div class="stat-val val-crypto">100,000 円<br><small>(0.9%)</small></div></div>
+                <div class="stat-box"><div class="stat-title">現金・預金</div><div class="stat-val val-cash">393,148 円<br><small>(3.6%)</small></div></div>
+            </div>
+            
+            <div style="position: relative; height:300px; width:100%; margin: 30px 0;">
+                <canvas id="allocationPieChart"></canvas>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #94a3b8;">
+                <div>上記4種 損益 合計: <b style="color:#10b981; font-size:1.1rem;">+2,697,567 円 (+36.1%)</b></div>
+                <div>総資産額 (概算): <b style="font-size:1.1rem; color:#fff;">11,014,252 円</b></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌍 全体的なリスク・戦略レポート</h2>
+            <ul class="risks">
+                <li class='text-green'>✅ コモディティ比率は適切で、インフレへの備えとして機能しています。</li><li class='text-yellow'>⚠️ 現金比率が5%を下回っています。急な出費や暴落時の買い増し（押し目買い）資金として少し心許ない可能性があります。</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>💹 信用取引・レバレッジ管理レポート</h2>
+            <ul class="risks">
+                <li><h3 style='margin-top:0'>📉 個別銘柄スイング戦略評価</h3></li><li class='text-red'>🚫 <b>純銀上場信託</b>: -154,193円 (-17.2%) <br>スイングトレードの目安（-5%〜-8%）を超えて損失が拡大しています。<b>直ちに損切り（ロスカット）を実行すべき水準です。</b>資金拘束と追証リスクを避けるため、未練を断ち切るのが賢明です。</li><li class='text-yellow'>⚠️ <b>東急建設</b>: -6,267円 (-4.8%) <br>含み損が発生しています。あらかじめ設定した損切りライン（例: -5%）に到達したら即座に切る準備をしてください。</li><li class='text-green'>✨ <b>四電工</b>: +56189円 (+16.2%) <br>素晴らしい含み益です！スイングの目標達成圏内です。半分を利確（分割利確）しつつ、残りで上値アウトを狙う戦略を推奨します。</li><li class='text-red'>🚫 <b>フィットイージー</b>: -47,117円 (-16.4%) <br>スイングトレードの目安（-5%〜-8%）を超えて損失が拡大しています。<b>直ちに損切り（ロスカット）を実行すべき水準です。</b>資金拘束と追証リスクを避けるため、未練を断ち切るのが賢明です。</li><li class='text-green'>✅ <b>インフロニアHD</b>: +15261円 (+6.5%) <br>順調です。トレイリングストップ（買値を下回らないように逆指値）を置きながら利益を伸ばしましょう。</li><li class='text-red'>🚫 <b>SBIホールディングス</b>: -29,285円 (-8.6%) <br>スイングトレードの目安（-5%〜-8%）を超えて損失が拡大しています。<b>直ちに損切り（ロスカット）を実行すべき水準です。</b>資金拘束と追証リスクを避けるため、未練を断ち切るのが賢明です。</li><li class='text-yellow'>⚠️ <b>ジャパン・ホテル・リート</b>: -1,793円 (-2.3%) <br>含み損が発生しています。あらかじめ設定した損切りライン（例: -5%）に到達したら即座に切る準備をしてください。</li><li class='text-red'>🚫 <b>北海道電力</b>: -6,990円 (-6.7%) <br>スイングトレードの目安（-5%〜-8%）を超えて損失が拡大しています。<b>直ちに損切り（ロスカット）を実行すべき水準です。</b>資金拘束と追証リスクを避けるため、未練を断ち切るのが賢明です。</li><li class='text-green'>✅ 信用取引・保証金の割合は健全な範囲（10%以下）に収まっています。</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🔄 AI 銘柄入れ替え提案（リバランス）</h2>
+            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px;">
+                現在のポートフォリオのパフォーマンスと2026年のマクロトレンド（AI・防衛・金利高）を分析し、最適な入れ替え候補をピックアップしました。
+            </p>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 20px; border-radius: 12px;">
+                    <h3 style="color: #ef4444; margin-top: 0;">🔻 売却候補（損切り・利確）</h3>
+                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                        <li style="margin-bottom: 10px;"><b>純銀上場信託</b>: 複数回購入し含み損が拡大しています。資金拘束を解き、効率の良い成長銘柄へ資金を回すために損切りを推奨します。</li>
+                        <li style="margin-bottom: 10px;"><b>フィットイージー</b>: 信用建玉でのマイナスがスイング基準(-5%〜-8%)を超過しています。下落トレンド継続リスクが高いためロスカットが適切です。</li>
+                        <li style="margin-bottom: 10px;"><b>SBIホールディングス</b>: 同様に含み損が二桁%に達しています。金利上昇局面での証券セクターの不確実性を鑑み、資金拘束を避けるための売却を推奨します。</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 300px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 20px; border-radius: 12px;">
+                    <h3 style="color: #10b981; margin-top: 0;">✨ 新規購入候補（トレンド銘柄）</h3>
+                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                        <li style="margin-bottom: 10px;"><b>日立製作所 (6501)</b>: AI普及に伴うデータセンターの電力・冷却インフラ需要で業績が絶好調。長期保有のコア銘柄として推奨します。</li>
+                        <li style="margin-bottom: 10px;"><b>三菱重工業 (7011)</b>: 地政学リスクの常態化と防衛費増額という「国策」に合致。安定した成長が期待できる防衛セクターの筆頭です。</li>
+                        <li style="margin-bottom: 10px;"><b>三井住友FG (8316)</b>: 日銀の利上げ局面で利ざや改善の恩恵を大きく受けるメガバンク。高配当・累進配当によるインカムゲインも魅力的です。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📈 資産推移グラフ</h2>
+            <div style="position: relative; height:400px; width:100%; margin-bottom: 30px;">
+                <canvas id="totalAssetsChart"></canvas>
+            </div>
+            <div style="position: relative; height:400px; width:100%;">
+                <canvas id="allocationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 パフォーマンス比較（成長率）</h2>
+            <div style="position: relative; height:350px; width:100%; margin-bottom: 30px;">
+                <canvas id="growthRateChart"></canvas>
+            </div>
+            <table style="width:100%; border-collapse: collapse; margin-top: 20px; font-size: 0.95rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid rgba(255,255,255,0.1); color: #94a3b8;">
+                        <th style="text-align:left; padding: 10px;">アセット</th>
+                        <th style="text-align:right; padding: 10px;">評価額</th>
+                        <th style="text-align:right; padding: 10px;">1ヶ月</th>
+                        <th style="text-align:right; padding: 10px;">3ヶ月</th>
+                        <th style="text-align:right; padding: 10px;">年初来 (YTD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr style='border-bottom: 1px solid rgba(255,255,255,0.05);'>
+                <td style='padding: 12px 10px;'>Total</td>
+                <td style='text-align:right; padding: 12px 10px; color:#fff;'>11,014,252 円</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+8.5%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+12.5%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+4.0%</td>
+            </tr>
+            <tr style='border-bottom: 1px solid rgba(255,255,255,0.05);'>
+                <td style='padding: 12px 10px;'>US Stocks</td>
+                <td style='text-align:right; padding: 12px 10px; color:#fff;'>3,901,916 円</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+6.4%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+10.3%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+0.6%</td>
+            </tr>
+            <tr style='border-bottom: 1px solid rgba(255,255,255,0.05);'>
+                <td style='padding: 12px 10px;'>JP Stocks</td>
+                <td style='text-align:right; padding: 12px 10px; color:#fff;'>1,331,745 円</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+0.7%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#ef4444'>-31.6%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#ef4444'>-10.1%</td>
+            </tr>
+            <tr style='border-bottom: 1px solid rgba(255,255,255,0.05);'>
+                <td style='padding: 12px 10px;'>Trusts/ETF</td>
+                <td style='text-align:right; padding: 12px 10px; color:#fff;'>3,696,068 円</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+8.9%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+6.1%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+1.3%</td>
+            </tr>
+            <tr style='border-bottom: 1px solid rgba(255,255,255,0.05);'>
+                <td style='padding: 12px 10px;'>Commodity</td>
+                <td style='text-align:right; padding: 12px 10px; color:#fff;'>1,249,057 円</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+13.6%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+0.0%</td>
+                <td style='text-align:right; padding: 12px 10px; color:#10b981'>+0.0%</td>
+            </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🎯 2026年 年末目標 進捗管理</h2>
+            
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>投資信託</span>
+                    <span style="color: #94a3b8;">3,696,068 / 5,000,000 円 (73.9%)</span>
+                </div>
+                <div style="height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden;">
+                    <div style="width: 73.92136%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right; font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">不足額: 1,303,932 円</div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>コモディティ</span>
+                    <span style="color: #94a3b8;">1,249,057 / 2,000,000 円 (62.5%)</span>
+                </div>
+                <div style="height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden;">
+                    <div style="width: 62.452850000000005%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right; font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">不足額: 750,943 円</div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>米国株</span>
+                    <span style="color: #94a3b8;">3,901,916 / 4,000,000 円 (97.5%)</span>
+                </div>
+                <div style="height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden;">
+                    <div style="width: 97.5479%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right; font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">不足額: 98,084 円</div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>日本株(ETFを含む)</span>
+                    <span style="color: #94a3b8;">1,331,745 / 5,000,000 円 (26.6%)</span>
+                </div>
+                <div style="height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden;">
+                    <div style="width: 26.634900000000002%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right; font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">不足額: 3,668,255 円</div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>現金・預金</span>
+                    <span style="color: #94a3b8;">393,148 / 1,000,000 円 (39.3%)</span>
+                </div>
+                <div style="height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden;">
+                    <div style="width: 39.3148%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right; font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">不足額: 606,852 円</div>
+            </div>
+            
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <h3 style="margin-top:0; color: #60a5fa;">💡 目標達成に向けた投資プラン</h3>
+                <p>年末（残り8ヶ月）までに目標額を達成するには、月次で <b>平均 803,508 円</b> の積立または資産成長が必要です。</p>
+                <ul style="font-size: 0.9rem; color: #cbd5e1; padding-left: 20px; margin-bottom: 20px;">
+                    <li><b>投資信託</b>は毎月5万円を継続（残り 1,303,932 円）</li>
+                    <li><b>現金</b>は11月までは30万円を目指す</li>
+                    <li><b>ホテルリート</b>を30万円保有を目指す</li>
+                    <li><b>ナスダック100ETF</b>に毎月投資する</li>
+                </ul>
+                <h4 style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 8px;">📝 あなたのメモ・戦略書き込み欄 (自動保存)</h4>
+                <textarea id="investment-memo" placeholder="今月の具体的な投資アクションや考察をここに記録できます..." spellcheck="false" style="width: 100%; min-height: 120px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 8px; color: #f8fafc; font-family: 'Inter', sans-serif; font-size: 0.9rem; padding: 12px; resize: vertical; outline: none; box-sizing: border-box;"></textarea>
+                <div id="memo-save-status" style="font-size: 0.75rem; color: #10b981; text-align: right; min-height: 16px; margin-top: 4px;"></div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- Memo Autosave Script ---
+        const memoEl = document.getElementById('investment-memo');
+        const statusEl = document.getElementById('memo-save-status');
+        if (memoEl) {
+            const savedMemo = localStorage.getItem('portfolioInvestmentMemo');
+            if (savedMemo) memoEl.value = savedMemo;
+            
+            let saveTimeout;
+            memoEl.addEventListener('input', () => {
+                statusEl.textContent = '保存中...';
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    localStorage.setItem('portfolioInvestmentMemo', memoEl.value);
+                    statusEl.textContent = '保存しました ✓';
+                    setTimeout(() => { statusEl.textContent = ''; }, 2000);
+                }, 600);
+            });
+        }
+
+        const rawHistory = [{"date": "2021/09/01", "total_assets": 49501, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2021/10/01", "total_assets": 53426, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2021/11/01", "total_assets": 183333, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2021/12/01", "total_assets": 340566, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/01/01", "total_assets": 545683, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/02/01", "total_assets": 732105, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/03/01", "total_assets": 960714, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/04/01", "total_assets": 1022502, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/05/01", "total_assets": 1154610, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/06/01", "total_assets": 1270012, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/07/01", "total_assets": 1363996, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/08/01", "total_assets": 1365855, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/09/01", "total_assets": 1653917, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/10/01", "total_assets": 1508459, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/11/01", "total_assets": 1597123, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2022/12/01", "total_assets": 1562743, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/01/01", "total_assets": 1325330, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/02/01", "total_assets": 2204192, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/03/01", "total_assets": 1972551, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/04/01", "total_assets": 2109896, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/05/01", "total_assets": 2041059, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/06/01", "total_assets": 1856729, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/07/01", "total_assets": 2785034, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/08/01", "total_assets": 2700862, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/09/01", "total_assets": 2762520, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/10/01", "total_assets": 2815172, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/11/01", "total_assets": 2525715, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2023/12/01", "total_assets": 3407297, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/01/01", "total_assets": 3248970, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/02/01", "total_assets": 3133898, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/03/01", "total_assets": 2863523, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/04/01", "total_assets": 4040443, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/05/01", "total_assets": 4261974, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/06/01", "total_assets": 4432556, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/07/01", "total_assets": 4625815, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/08/01", "total_assets": 4586814, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/09/01", "total_assets": 4845248, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/10/01", "total_assets": 5206320, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/11/01", "total_assets": 6257849, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2024/12/01", "total_assets": 6756425, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2025/01/01", "total_assets": 6028785, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2025/02/01", "total_assets": 5432321, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2025/03/01", "total_assets": 5279031, "domestic": 0, "us": 0, "trust": 0, "cash": 0, "commodity": 0, "crypto": 0, "margin": 0}, {"date": "2025/04/01", "total_assets": 6134040, "domestic": 593020, "us": 2608640, "trust": 2284987, "cash": 672638, "commodity": 0, "crypto": 100000, "margin": 0}, {"date": "2025/05/01", "total_assets": 6697332, "domestic": 595442, "us": 3342219, "trust": 2455029, "cash": 189989, "commodity": 0, "crypto": 100000, "margin": 0}, {"date": "2025/06/01", "total_assets": 7203541, "domestic": 599761, "us": 3709955, "trust": 2573485, "cash": 14673, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/06/22", "total_assets": 7047364, "domestic": 599249, "us": 3753901, "trust": 2571606, "cash": 26548, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/06/25", "total_assets": 7404364, "domestic": 589372, "us": 3904547, "trust": 2596054, "cash": 218754, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/06/28", "total_assets": 7372417, "domestic": 597604, "us": 3867213, "trust": 2686586, "cash": 124954, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/06/29", "total_assets": 7372417, "domestic": 597604, "us": 3867213, "trust": 2686586, "cash": 124954, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/07/01", "total_assets": 7372417, "domestic": 597604, "us": 3867213, "trust": 2686586, "cash": 124954, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/07/06", "total_assets": 7451993, "domestic": 607604, "us": 3867213, "trust": 2686586, "cash": 124954, "commodity": 0, "crypto": 96060, "margin": 0}, {"date": "2025/07/12", "total_assets": 7732320, "domestic": 602937, "us": 3877194, "trust": 2784858, "cash": 365796, "commodity": 0, "crypto": 101535, "margin": 0}, {"date": "2025/07/19", "total_assets": 7947094, "domestic": 652643, "us": 4112281, "trust": 2829703, "cash": 227821, "commodity": 0, "crypto": 124646, "margin": 0}, {"date": "2025/07/26", "total_assets": 8063725, "domestic": 731838, "us": 3819274, "trust": 2838259, "cash": 544575, "commodity": 0, "crypto": 129779, "margin": 0}, {"date": "2025/08/01", "total_assets": 7835340, "domestic": 32563, "us": 3697078, "trust": 2884798, "cash": 400556, "commodity": 0, "crypto": 120345, "margin": 0}, {"date": "2025/08/02", "total_assets": 7835340, "domestic": 732563, "us": 3697078, "trust": 2884798, "cash": 400556, "commodity": 0, "crypto": 120345, "margin": 0}, {"date": "2025/08/09", "total_assets": 8176713, "domestic": 759075, "us": 4030723, "trust": 2846086, "cash": 400587, "commodity": 0, "crypto": 140242, "margin": 0}, {"date": "2025/08/16", "total_assets": 8358696, "domestic": 896695, "us": 3877190, "trust": 2908591, "cash": 521800, "commodity": 0, "crypto": 154420, "margin": 0}, {"date": "2025/08/23", "total_assets": 8388348, "domestic": 850239, "us": 3761287, "trust": 2886746, "cash": 723300, "commodity": 0, "crypto": 166776, "margin": 0}, {"date": "2025/09/01", "total_assets": 8398187, "domestic": 850239, "us": 3761287, "trust": 2886746, "cash": 723300, "commodity": 0, "crypto": 166776, "margin": 0}, {"date": "2025/09/06", "total_assets": 8398187, "domestic": 855622, "us": 3760510, "trust": 2989739, "cash": 641193, "commodity": 0, "crypto": 151123, "margin": 0}, {"date": "2025/09/13", "total_assets": 8753214, "domestic": 869729, "us": 4031306, "trust": 3015672, "cash": 671545, "commodity": 0, "crypto": 164962, "margin": 0}, {"date": "2025/09/20", "total_assets": 9066875, "domestic": 871247, "us": 4281841, "trust": 3054281, "cash": 702116, "commodity": 0, "crypto": 157390, "margin": 0}, {"date": "2025/09/21", "total_assets": 9317852, "domestic": 877539, "us": 4357421, "trust": 3073283, "cash": 867508, "commodity": 0, "crypto": 142101, "margin": 0}, {"date": "2025/10/01", "total_assets": 9317852, "domestic": 879312, "us": 4350199, "trust": 3128205, "cash": 655714, "commodity": 0, "crypto": 158309, "margin": 0}, {"date": "2025/10/04", "total_assets": 9131739, "domestic": 839312, "us": 4350199, "trust": 3128205, "cash": 655714, "commodity": 0, "crypto": 158309, "margin": 0}, {"date": "2025/10/19", "total_assets": 9252320, "domestic": 872876, "us": 4312846, "trust": 3152845, "cash": 774210, "commodity": 0, "crypto": 139543, "margin": 0}, {"date": "2025/10/25", "total_assets": 10048534, "domestic": 888861, "us": 4312280, "trust": 3253470, "cash": 1450875, "commodity": 0, "crypto": 143048, "margin": 0}, {"date": "2025/11/01", "total_assets": 10323979, "domestic": 944167, "us": 4509718, "trust": 3322196, "cash": 1406773, "commodity": 0, "crypto": 141125, "margin": 0}, {"date": "2025/11/08", "total_assets": 9678218, "domestic": 931986, "us": 3745170, "trust": 3255106, "cash": 1620519, "commodity": 0, "crypto": 125437, "margin": 0}, {"date": "2025/11/15", "total_assets": 9541064, "domestic": 1133014, "us": 3611681, "trust": 3348077, "cash": 1282809, "commodity": 0, "crypto": 165483, "margin": 0}, {"date": "2025/11/24", "total_assets": 9482700, "domestic": 1127920, "us": 3462231, "trust": 3305255, "cash": 1433337, "commodity": 0, "crypto": 153957, "margin": 0}, {"date": "2025/12/07", "total_assets": 10049701, "domestic": 1126501, "us": 3870782, "trust": 3462096, "cash": 1428566, "commodity": 0, "crypto": 161756, "margin": 0}, {"date": "2025/12/14", "total_assets": 10055635, "domestic": 1135957, "us": 3827377, "trust": 3498504, "cash": 1428145, "commodity": 0, "crypto": 165652, "margin": 0}, {"date": "2025/12/20", "total_assets": 10132906, "domestic": 1125902, "us": 3979904, "trust": 3434003, "cash": 1432152, "commodity": 0, "crypto": 160945, "margin": 0}, {"date": "2025/12/27", "total_assets": 10440403, "domestic": 1410866, "us": 3984122, "trust": 3576229, "cash": 1311605, "commodity": 0, "crypto": 157581, "margin": 0}, {"date": "2026/01/10", "total_assets": 10593739, "domestic": 1481196, "us": 3877124, "trust": 3648614, "cash": 1419996, "commodity": 0, "crypto": 166809, "margin": 0}, {"date": "2026/01/17", "total_assets": 10606764, "domestic": 1621369, "us": 3831644, "trust": 3644418, "cash": 1331776, "commodity": 0, "crypto": 177557, "margin": 0}, {"date": "2026/01/24", "total_assets": 10786616, "domestic": 1800702, "us": 3829347, "trust": 3624655, "cash": 1372998, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/01/31", "total_assets": 10497183, "domestic": 1999952, "us": 3658906, "trust": 3568896, "cash": 1110515, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/02/07", "total_assets": 10187048, "domestic": 1878244, "us": 3612052, "trust": 3612052, "cash": 925786, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/02/14", "total_assets": 9787048, "domestic": 1948268, "us": 3536578, "trust": 3483157, "cash": 660131, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/02/21", "total_assets": 10223839, "domestic": 2080385, "us": 3591365, "trust": 3550295, "cash": 842880, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/02/28", "total_assets": 10525774, "domestic": 2289648, "us": 3575139, "trust": 3645811, "cash": 856262, "commodity": 0, "crypto": 158914, "margin": 0}, {"date": "2026/03/07", "total_assets": 10311631, "domestic": 2360040, "us": 3544960, "trust": 3325905, "cash": 1000726, "commodity": 0, "crypto": 80000, "margin": 0}, {"date": "2026/03/20", "total_assets": 9905743, "domestic": 2305295, "us": 3430024, "trust": 3283576, "cash": 806848, "commodity": 0, "crypto": 80000, "margin": 0}, {"date": "2026/03/28", "total_assets": 9435453, "domestic": 2407634, "us": 3284672, "trust": 3150605, "cash": 512542, "commodity": 0, "crypto": 80000, "margin": 0}, {"date": "2026/04/04", "total_assets": 9683921, "domestic": 1500746, "us": 3421228, "trust": 3206999, "cash": 120180, "commodity": 996502, "crypto": 100000, "margin": 338266}, {"date": "2026/04/11", "total_assets": 9773880, "domestic": 1450453, "dom_pl": 327532, "dom_pl_rate": 29.2, "us": 3352242, "us_pl": 519159, "us_pl_rate": 18.3, "trust": 3323482, "trust_pl": 1165539, "trust_pl_rate": 54.0, "cash": 95497, "commodity": 1055728, "commo_pl": -59999, "commo_pl_rate": -5.4, "crypto": 100000, "margin": 396478, "total_pl": 1952231, "total_pl_rate": 27.0}, {"date": "2026/04/16", "total_assets": 10147233, "domestic": 1322406, "dom_pl": 303085, "dom_pl_rate": 29.7, "us": 3666744, "us_pl": 839705, "us_pl_rate": 29.7, "trust": 3395177, "trust_pl": 1237235, "trust_pl_rate": 57.3, "cash": 50180, "commodity": 1099654, "commo_pl": -16073, "commo_pl_rate": -1.4, "crypto": 100000, "margin": 513072, "total_pl": 2363952, "total_pl_rate": 33.2}, {"date": "2026/04/18", "total_assets": 10274007, "domestic": 1411557, "dom_pl": 307456, "dom_pl_rate": 27.8, "us": 3741245, "us_pl": 919190, "us_pl_rate": 32.6, "trust": 3442691, "trust_pl": 1284749, "trust_pl_rate": 59.5, "cash": 49178, "commodity": 1147220, "commo_pl": -14682, "commo_pl_rate": -1.3, "crypto": 100000, "margin": 382116, "total_pl": 2496713, "total_pl_rate": 34.5}, {"date": "2026/04/21", "total_assets": 10673743, "domestic": 1403623, "dom_pl": 299522, "dom_pl_rate": 27.1, "us": 3715474, "us_pl": 890395, "us_pl_rate": 31.5, "trust": 3470940, "trust_pl": 1312998, "trust_pl_rate": 60.8, "cash": 449180, "commodity": 1152410, "commo_pl": -9492, "commo_pl_rate": -0.8, "crypto": 100000, "margin": 382116, "total_pl": 2493423, "total_pl_rate": 34.4}, {"date": "2026/04/23", "total_assets": 10642786, "domestic": 1461221, "dom_pl": 277420, "dom_pl_rate": 23.4, "us": 3761006, "us_pl": 885089, "us_pl_rate": 30.8, "trust": 3445969, "trust_pl": 1288027, "trust_pl_rate": 59.7, "cash": 349436, "commodity": 1141300, "commo_pl": -20602, "commo_pl_rate": -1.8, "crypto": 100000, "margin": 383854, "total_pl": 2429934, "total_pl_rate": 32.9}, {"date": "2026/04/25", "total_assets": 10944788, "domestic": 1473407, "dom_pl": 289606, "dom_pl_rate": 24.5, "us": 3673933, "us_pl": 799642, "us_pl_rate": 27.8, "trust": 3526551, "trust_pl": 1318610, "trust_pl_rate": 59.7, "cash": 622421, "commodity": 1102328, "commo_pl": -59574, "commo_pl_rate": -5.1, "crypto": 100000, "margin": 446148, "total_pl": 2348284, "total_pl_rate": 31.6}, {"date": "2026/04/28", "total_assets": 10734511, "domestic": 1469283, "dom_pl": 285482, "dom_pl_rate": 24.1, "us": 3701824, "us_pl": 826813, "us_pl_rate": 28.8, "trust": 3549130, "trust_pl": 1341188, "trust_pl_rate": 60.7, "cash": 348624, "commodity": 1119502, "commo_pl": -42400, "commo_pl_rate": -3.6, "crypto": 100000, "margin": 446148, "total_pl": 2411083, "total_pl_rate": 32.5}, {"date": "2026/04/29", "total_assets": 10734511, "domestic": 1469283, "dom_pl": 285482, "dom_pl_rate": 24.1, "us": 3701824, "us_pl": 826813, "us_pl_rate": 28.8, "trust": 3549130, "trust_pl": 1341188, "trust_pl_rate": 60.7, "cash": 348624, "commodity": 1119502, "commo_pl": -42400, "commo_pl_rate": -3.6, "crypto": 100000, "margin": 446148, "total_pl": 2411083, "total_pl_rate": 32.5}, {"date": "2026/05/02", "total_assets": 10638191, "domestic": 1614735, "dom_pl": 305239, "dom_pl_rate": 23.3, "us": 3655880, "us_pl": 798484, "us_pl_rate": 27.9, "trust": 3511609, "trust_pl": 1303668, "trust_pl_rate": 59.0, "cash": 349130, "commodity": 1119230, "commo_pl": -90927, "commo_pl_rate": -7.5, "crypto": 100000, "margin": 287607, "total_pl": 2316464, "total_pl_rate": 30.5}, {"date": "2026/05/03", "total_assets": 10638191, "domestic": 1614735, "dom_pl": 305239, "dom_pl_rate": 23.3, "us": 3655880, "us_pl": 798484, "us_pl_rate": 27.9, "trust": 3511609, "trust_pl": 1303668, "trust_pl_rate": 59.0, "cash": 349130, "commodity": 1119230, "commo_pl": -90927, "commo_pl_rate": -7.5, "crypto": 100000, "margin": 287607, "total_pl": 2316464, "total_pl_rate": 30.5}, {"date": "2026/05/04", "total_assets": 10637493, "domestic": 1614735, "dom_pl": 305239, "dom_pl_rate": 23.3, "us": 3655182, "us_pl": 798333, "us_pl_rate": 27.9, "trust": 3511609, "trust_pl": 1303668, "trust_pl_rate": 59.0, "cash": 349130, "commodity": 1119230, "commo_pl": -90927, "commo_pl_rate": -7.5, "crypto": 100000, "margin": 287607, "total_pl": 2316313, "total_pl_rate": 30.5}, {"date": "2026/05/07", "total_assets": 10745016, "domestic": 1601700, "dom_pl": 292204, "dom_pl_rate": 22.3, "us": 3750212, "us_pl": 847702, "us_pl_rate": 29.2, "trust": 3511609, "trust_pl": 1303668, "trust_pl_rate": 59.0, "cash": 349304, "commodity": 1144584, "commo_pl": -65573, "commo_pl_rate": -5.4, "crypto": 100000, "margin": 287607, "total_pl": 2378001, "total_pl_rate": 31.2}, {"date": "2026/05/08", "total_assets": 10978551, "domestic": 1681815, "dom_pl": 372319, "dom_pl_rate": 28.4, "us": 3811094, "us_pl": 899115, "us_pl_rate": 30.9, "trust": 3584449, "trust_pl": 1376007, "trust_pl_rate": 62.3, "cash": 348617, "commodity": 1162305, "commo_pl": -47852, "commo_pl_rate": -4.0, "crypto": 100000, "margin": 290271, "total_pl": 2599589, "total_pl_rate": 34.0}, {"date": "2026/05/09", "total_assets": 11022331, "domestic": 1620234, "dom_pl": 346078, "dom_pl_rate": 27.2, "us": 3887650, "us_pl": 946254, "us_pl_rate": 32.2, "trust": 3586122, "trust_pl": 1377680, "trust_pl_rate": 62.4, "cash": 353202, "commodity": 1184853, "commo_pl": -25304, "commo_pl_rate": -2.1, "crypto": 100000, "margin": 290270, "total_pl": 2644708, "total_pl_rate": 34.6}, {"date": "2026/05/12", "total_assets": 11168703, "domestic": 1284150, "dom_pl": 317983, "dom_pl_rate": 32.9, "us": 3984741, "us_pl": 1033583, "us_pl_rate": 35.0, "trust": 3616736, "trust_pl": 1408294, "trust_pl_rate": 63.8, "cash": 508764, "commodity": 1218284, "commo_pl": 8127, "commo_pl_rate": 0.7, "crypto": 100000, "margin": 456028, "total_pl": 2767987, "total_pl_rate": 37.7}, {"date": "2026/05/16", "total_assets": 11014252, "domestic": 1331745, "dom_pl": 323585, "dom_pl_rate": 32.1, "us": 3901916, "us_pl": 921094, "us_pl_rate": 30.9, "trust": 3696068, "trust_pl": 1487627, "trust_pl_rate": 67.4, "cash": 393148, "commodity": 1249057, "commo_pl": -34739, "commo_pl_rate": -2.7, "crypto": 100000, "margin": 342318, "total_pl": 2697567, "total_pl_rate": 36.1}, {"date": "2026/05/17", "total_assets": 11014252, "domestic": 1331745, "dom_pl": 323585, "dom_pl_rate": 32.1, "us": 3901916, "us_pl": 921094, "us_pl_rate": 30.9, "trust": 3696068, "trust_pl": 1487627, "trust_pl_rate": 67.4, "cash": 393148, "commodity": 1249057, "commo_pl": -34739, "commo_pl_rate": -2.7, "crypto": 100000, "margin": 342318, "total_pl": 2697567, "total_pl_rate": 36.1}];
+        
+        const labels = rawHistory.map(d => d.date);
+        const lineData = rawHistory.map(d => d.total_assets);
+        const usData = rawHistory.map(d => d.us);
+        const domData = rawHistory.map(d => d.domestic);
+        const trustData = rawHistory.map(d => d.trust);
+        const commoData = rawHistory.map(d => d.commodity);
+        const marginData = rawHistory.map(d => d.margin);
+        const cryptoData = rawHistory.map(d => d.crypto);
+        const cashData = rawHistory.map(d => d.cash + d.margin);
+
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter';
+
+        new Chart(document.getElementById('allocationPieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['米国株', '日本株', '投資信託', 'コモディティ', '信用取引', '暗号資産', '現金・預金'],
+                datasets: [{
+                    data: [35.42606433918527, 12.09110704930303, 33.557140330546275, 11.340370639785617, 3.1079550386172388, 0.9079145819434675, 3.569448020619103],
+                    backgroundColor: ['#3b82f6', '#ef4444', '#10b981', '#fbbf24', '#ec4899', '#8b5cf6', '#38bdf8'],
+                    borderWidth: 1,
+                    borderColor: '#1e293b'
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { padding: 20 } },
+                    tooltip: {
+                        callbacks: { label: function(context) { return ' ' + context.label + ': ' + context.parsed.toFixed(1) + '%'; } }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+        
+        new Chart(document.getElementById('totalAssetsChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '総資産額 (Total)',
+                    data: lineData,
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                    borderWidth: 2,
+                    pointRadius: 2,
+                    pointBackgroundColor: '#38bdf8',
+                    fill: {target: 'origin', above: 'rgba(56, 189, 248, 0.1)'},
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+        
+        const datasetsList = [
+            { label: '米国株', data: usData, backgroundColor: '#3b82f6', lastVal: usData[usData.length-1] || 0 },
+            { label: '日本株', data: domData, backgroundColor: '#ef4444', lastVal: domData[domData.length-1] || 0 },
+            { label: '投資信託', data: trustData, backgroundColor: '#10b981', lastVal: trustData[trustData.length-1] || 0 },
+            { label: 'ｺﾓﾃﾞｨﾃｨ', data: commoData, backgroundColor: '#fbbf24', lastVal: commoData[commoData.length-1] || 0 },
+            { label: '現金・預金', data: cashData, backgroundColor: '#38bdf8', lastVal: cashData[cashData.length-1] || 0 },
+            { label: '暗号資産', data: cryptoData, backgroundColor: '#8b5cf6', lastVal: cryptoData[cryptoData.length-1] || 0 }
+        ];
+        
+        datasetsList.sort((a, b) => b.lastVal - a.lastVal);
+
+        new Chart(document.getElementById('allocationChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: datasetsList
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: { mode: 'index', intersect: false } },
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('growthRateChart'), {
+            type: 'bar',
+            data: {
+                labels: ['米国株', '日本株', '投資信託', 'コモディティ', '総資産'],
+                datasets: [{
+                    label: '月間成長率 (1 month %)',
+                    data: [6.413646548545526, 0.7062127667297302, 8.862306736879999, 13.586364438268772, 8.544388406179305],
+                    backgroundColor: ['#3b82f6', '#ef4444', '#10b981', '#fbbf24', '#38bdf8'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: value => value + '%' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
