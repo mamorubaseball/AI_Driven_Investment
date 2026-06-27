@@ -1334,5 +1334,26 @@
     "margin": 342318,
     "total_pl": 2697567,
     "total_pl_rate": 36.1
+  },
+  {
+    "date": "2026/06/27",
+    "total_assets": 10614092,
+    "domestic": 1877182,
+    "dom_pl": 225574,
+    "dom_pl_rate": 13.7,
+    "us": 3393500,
+    "us_pl": 604555,
+    "us_pl_rate": 21.7,
+    "trust": 3765254,
+    "trust_pl": 1506312,
+    "trust_pl_rate": 66.7,
+    "cash": 370315,
+    "commodity": 949040,
+    "commo_pl": -309924,
+    "commo_pl_rate": -24.6,
+    "crypto": 100000,
+    "margin": 158801,
+    "total_pl": 2026517,
+    "total_pl_rate": 25.5
   }
 ]

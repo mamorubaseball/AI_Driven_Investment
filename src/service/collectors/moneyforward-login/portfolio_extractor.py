@@ -188,7 +188,7 @@ def extract():
             return row_data
 
         # --- 株式（現物）---
-        spot_rows = extract_table_rows("株式（現物）")
+        spot_rows = extract_table_rows("株式.現物.")
         for code, name, val, pl in spot_rows:
             # US stocks usually have alphabetical ticker or no 4-digit code
             if re.match(r'^[A-Za-z]+$', code) or (code == "" and re.match(r'^[A-Z0-9.\-\s]+$', name)):
@@ -217,7 +217,7 @@ def extract():
                 data["totals"]["stock_spot_domestic_pl"] += pl
 
         # --- 株式（信用）---
-        margin_rows = extract_table_rows("株式（信用）")
+        margin_rows = extract_table_rows("株式.信用.")
         for code, name, val, pl in margin_rows:
             found = False
             for item in data["holdings"]["stock_margin"]:
